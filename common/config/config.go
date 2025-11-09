@@ -607,10 +607,14 @@ type (
 		// Regular expression to parse permissions claim value. The regex should contain named groups "namespace" and "role", for example
 		// `^(?P<role>\w+):(?P<namespace>\w+)$` will match `admin:default` and extract `default` as namespace and `admin` as role.
 		PermissionsRegex string `yaml:"permissionsRegex"`
-		// Empty string for noopAuthorizer or "default" for defaultAuthorizer
+		// Empty string for noopAuthorizer, "default" for defaultAuthorizer, or "plugin" for custom authorizer
 		Authorizer string `yaml:"authorizer"`
-		// Empty string for noopClaimMapper or "default" for defaultJWTClaimMapper
+		// Only set if Authorizer is "custom"
+		AuthorizerPath string `yaml:"authorizerPath"`
+		// Empty string for noopClaimMapper, "default" for defaultJWTClaimMapper, or "plugin" for custom claim mapper
 		ClaimMapper string `yaml:"claimMapper"`
+		// Only set if ClaimMapper is "custom"
+		ClaimMapperPath string `yaml:"claimMapperPath"`
 		// Name of main auth header to pass to ClaimMapper (as `AuthToken`). Defaults to `authorization`.
 		AuthHeaderName string `yaml:"authHeaderName"`
 		// Name of extra auth header to pass to ClaimMapper (as `ExtraData`). Defaults to `authorization-extras`.
