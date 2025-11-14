@@ -262,7 +262,9 @@ global:
         permissionsClaimName: {{ default "permissions" (env "TEMPORAL_JWT_PERMISSIONS_CLAIM") }}
         permissionsRegex: {{ default "" (env "TEMPORAL_JWT_PERMISSIONS_REGEX") }}
         authorizer: {{ env "TEMPORAL_AUTH_AUTHORIZER" }}
+        authorizerPath: {{ env "TEMPORAL_AUTH_AUTHORIZER_PATH" }}
         claimMapper: {{ env "TEMPORAL_AUTH_CLAIM_MAPPER" }}
+        claimMapperPath: {{ env "TEMPORAL_AUTH_CLAIM_MAPPER_PATH" }}
 
 {{- $temporalGrpcPort := default "7233" (env "FRONTEND_GRPC_PORT") }}
 {{- $temporalHTTPPort := default "7243" (env "FRONTEND_HTTP_PORT") }}
